@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advance Steno — Liquid Glass Typing Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">
+        <span class="logo-badge">⌨</span>
+        <div class="logo-text">
+          <strong>Advance Steno</strong>
+          <small data-en="Typing Practice Studio" data-hi="टाइपिंग प्रैक्टिस स्टूडियो">टाइपिंग प्रैक्टिस स्टूडियो</small>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <div class="top-timer-pill" id="topTimerPill">
+          <span class="dot" id="timerDot"></span>
+          <span id="topTimerText">00:00</span>
+        </div>
+        <button class="btn-icon" id="soundToggle" title="Sound Feedback" aria-label="Toggle Typing Sound">🔇</button>
+        <button class="btn-lang" id="langToggle" aria-label="Switch Language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap" id="top">
+    <section class="hero-compact">
+      <h1 data-en="Master Speed & Precision" data-hi="तेज़ और सटीक टाइपिंग का स्मार्ट अभ्यास">
+        तेज़ और सटीक टाइपिंग का स्मार्ट अभ्यास
+      </h1>
+      <p class="hero-sub" data-en="Timer starts on your first keystroke. Wrong words and letters highlight in red instantly." data-hi="पहला अक्षर लिखते ही ऊपर टाइमर शुरू होगा। गलत शब्द और अक्षर तुरंत लाल रंग में दिखेंगे।">
+        पहला अक्षर लिखते ही ऊपर टाइमर शुरू होगा। गलत शब्द और अक्षर तुरंत लाल रंग में दिखेंगे।
+      </p>
+    </section>
+
+    <!-- Controls Bar -->
+    <section class="controls-bar liquid-glass">
+      <div class="control-group">
+        <label for="passageSelect" data-en="Passage" data-hi="पैराग्राफ">पैराग्राफ</label>
+        <select id="passageSelect">
+          <option value="english1">English — Business & Office</option>
+          <option value="english2">English — Technology & Speed</option>
+          <option value="english3">English — Steno / SSC Dictation</option>
+          <option value="hindi1">हिंदी — सामान्य अभ्यास</option>
+          <option value="hindi2">हिंदी — स्टेनो / कार्यालय डिक्टेशन</option>
+          <option value="custom" data-en="Custom Text (Paste Your Own)" data-hi="कस्टम टेक्स्ट (अपना लिखें)">कस्टम टेक्स्ट (अपना लिखें)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="modeSelect" data-en="Timer Mode" data-hi="टाइम मोड">टाइम मोड</label>
+        <select id="modeSelect">
+          <option value="stopwatch" data-en="Stopwatch (Count Up)" data-hi="स्टॉपवॉच (लगातार समय)">स्टॉपवॉच (लगातार समय)</option>
+          <option value="60" data-en="1 Minute Test" data-hi="1 मिनट टेस्ट">1 मिनट टेस्ट</option>
+          <option value="120" data-en="2 Minutes Test" data-hi="2 मिनट टेस्ट">2 मिनट टेस्ट</option>
+          <option value="300" data-en="5 Minutes Test" data-hi="5 मिनट टेस्ट">5 मिनट टेस्ट</option>
+        </select>
+      </div>
+
+      <div class="control-buttons">
+        <button class="btn btn-outline btn-sm" id="nextPassageBtn" data-en="New Text" data-hi="नया पैराग्राफ">नया पैराग्राफ</button>
+        <button class="btn btn-primary btn-sm" id="restartBtn" data-en="Restart" data-hi="रीस्टार्ट">रीस्टार्ट</button>
+      </div>
+    </section>
+
+    <!-- Custom Text Drawer -->
+    <section class="custom-panel liquid-glass hidden" id="customPanel">
+      <label for="customTextInput" data-en="Paste or type your practice paragraph:" data-hi="अपना अभ्यास पैराग्राफ यहाँ पेस्ट करें या लिखें:">
+        अपना अभ्यास पैराग्राफ यहाँ पेस्ट करें या लिखें:
+      </label>
+      <div class="custom-row">
+        <textarea id="customTextInput" rows="2" placeholder="यहाँ अपना पैराग्राफ लिखें..."></textarea>
+        <button class="btn btn-primary btn-sm" id="applyCustomBtn" data-en="Start With This" data-hi="सेट करें">सेट करें</button>
+      </div>
+    </section>
+
+    <!-- Live Metrics (with Elapsed + Remaining Time) -->
+    <section class="metrics-grid" aria-label="Live Typing Statistics">
+      <div class="metric-card liquid-glass metric-timer">
+        <span class="metric-label" data-en="Timer" data-hi="टाइमर">टाइमर</span>
+        <strong class="metric-value accent" id="timeDisplay">00:00</strong>
+        <span class="metric-sub" id="timeSubDisplay">हो गया: 00:00</span>
+      </div>
+      <div class="metric-card liquid-glass">
+        <span class="metric-label" data-en="Correct Words" data-hi="सही शब्द">सही शब्द</span>
+        <strong class="metric-value success" id="correctWordsDisplay">0</strong>
+      </div>
+      <div class="metric-card liquid-glass">
+        <span class="metric-label" data-en="Wrong Words" data-hi="गलत शब्द">गलत शब्द</span>
+        <strong class="metric-value danger" id="wrongWordsDisplay">0</strong>
+      </div>
+      <div class="metric-card liquid-glass">
+        <span class="metric-label" data-en="Speed (WPM)" data-hi="स्पीड (WPM)">स्पीड (WPM)</span>
+        <strong class="metric-value" id="wpmDisplay">0</strong>
+      </div>
+      <div class="metric-card liquid-glass">
+        <span class="metric-label" data-en="Accuracy" data-hi="सटीकता">सटीकता</span>
+        <strong class="metric-value" id="accuracyDisplay">100%</strong>
+      </div>
+    </section>
+
+    <!-- Typing Stage -->
+    <section class="typing-stage liquid-glass" id="typingStage">
+      <div class="stage-top">
+        <span class="stage-badge" id="statusText" data-en="Ready to type" data-hi="टाइप करने के लिए तैयार">टाइप करने के लिए तैयार</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">0%</span>
+      </div>
+
+      <div class="passage-box" id="passageBox" tabindex="0" aria-label="Typing passage display"></div>
+
+      <div class="input-row">
+        <textarea
+          id="typingInput"
+          rows="2"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="यहाँ क्लिक करें और टाइप करना शुरू करें..."
+        ></textarea>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-item"><i class="swatch swatch-correct"></i> <span data-en="Correct" data-hi="सही">सही</span></span>
+        <span class="legend-item"><i class="swatch swatch-wrong"></i> <span data-en="Wrong Word / Letter (Red)" data-hi="गलत शब्द / अक्षर (लाल)">गलत शब्द / अक्षर (लाल)</span></span>
+        <span class="legend-item"><i class="swatch swatch-current"></i> <span data-en="Current Word" data-hi="वर्तमान शब्द">वर्तमान शब्द</span></span>
+      </div>
+    </section>
+
+    <!-- Completion Summary Banner -->
+    <section class="result-panel liquid-glass hidden" id="resultPanel" role="status" aria-live="polite">
+      <div class="result-head">
+        <div>
+          <span class="badge" data-en="Session Complete" data-hi="अभ्यास पूरा हुआ">अभ्यास पूरा हुआ</span>
+          <h2 id="resultTitle" data-en="Great Job! Your Performance" data-hi="शाबाश! आपका रिज़ल्ट">शाबाश! आपका रिज़ल्ट</h2>
+        </div>
+        <button class="btn btn-primary btn-sm" id="tryAgainBtn" data-en="Practice Again" data-hi="फिर से अभ्यास करें">फिर से अभ्यास करें</button>
+      </div>
+      <div class="result-stats" id="resultStats"></div>
+      <div class="mistake-review hidden" id="mistakeReview"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 <strong>Advance Steno</strong> — Typing & Skill Practice</p>
+      <span class="best-badge" id="bestBadge">सर्वश्रेष्ठ स्पीड: 0 WPM</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
